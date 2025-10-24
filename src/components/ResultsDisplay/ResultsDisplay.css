@@ -1,0 +1,271 @@
+/* Results Display Styles */
+.results-container {
+  margin-top: 2rem;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+}
+
+.results-card {
+  background: linear-gradient(135deg, #1b3a4b, #4d194d, #1b3a4b);
+  background: linear-gradient(135deg, #1b3a4b, #4d194d, #1b3a4b);
+  background: transparent;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e7ff;
+}
+
+.results-image-container {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.results-image {
+  max-height: 24rem;
+  max-width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.result-card {
+  background: white;
+  background: transparent;
+  backdrop-filter: blur(3px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+  border: 1px solid #f1f5f9;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.result-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.result-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c4c7cc;
+  text-align: center;
+}
+
+.result-card-icon {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.result-card-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Occupancy Rate Styles */
+.occupancy-rate {
+  background: linear-gradient(135deg, #8a817c, #252422, #403d39);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: rgb(238, 205, 14);
+}
+
+.occupancy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.occupancy-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.occupancy-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.occupancy-bar {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  height: 1rem;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.occupancy-fill {
+  background: #ced4da;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s ease-out;
+}
+
+/* Color Utilities */
+.text-indigo-600 {
+  color: #4f46e5;
+}
+
+.text-red-600 {
+  color: #dc2626;
+}
+
+.text-green-600 {
+  color: #16a34a;
+}
+
+.bg-indigo-100 {
+  background-color: #e0e7ff;
+}
+
+.bg-red-100 {
+  background-color: #fee2e2;
+}
+
+.bg-green-100 {
+  background-color: #dcfce7;
+}
+
+/* Distance Analysis Styles */
+.distance-analysis {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.distance-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 16px;
+}
+
+.distance-icon {
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+}
+
+.distance-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.distance-item {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 4px solid;
+}
+
+.distance-item.safe {
+  border-left-color: #10b981;
+}
+
+.distance-item.unsafe {
+  border-left-color: #ef4444;
+}
+
+.distance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.distance-cars {
+  font-weight: 600;
+  color: #374151;
+}
+
+.distance-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.distance-value.safe {
+  color: #10b981;
+}
+
+.distance-value.unsafe {
+  color: #ef4444;
+}
+
+.distance-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.distance-pixels {
+  color: #6b7280;
+}
+
+.distance-status {
+  font-weight: 600;
+}
+
+.distance-summary {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.summary-value {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.summary-value.safe {
+  color: #10b981;
+}

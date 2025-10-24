@@ -1,0 +1,301 @@
+.header {
+  background: #2c3e50;
+  color: white;
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 15px 0;
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #34495e;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.notification-bell {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Header Styles */
+.parking-header {
+  position: relative;
+  overflow: hidden;
+  overflow: visible;
+  background: linear-gradient(135deg,#3e1f47, #1b3a4b, #4d194d);
+  color: white;
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: headerSizeCompress 1s linear 6s forwards;
+}
+
+@keyframes headerSizeCompress {
+  from{
+    padding: 3.5rem 1.5rem;
+  }
+  to{
+    padding: 0.5rem 1.5rem;
+  }
+}
+
+.parking-header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("/public/road-top-view-4.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+/* .parking-header-bg::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(227, 221, 221, 0.699) 0%, #000000 100%);
+  z-index: 2;
+} */
+
+.parking-header-content {
+  position: relative;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.parking-header-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.parking-header-icon {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  padding: 0.75rem;
+  border-radius: 1rem;
+}
+
+.parking-camera-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.parking-header-text {
+  /* font-family: 'Caveat', cursive; */
+  font-family: 'BBH Sans Hegarty', sans-serif;
+  font-weight: 100;
+  font-size: 2.0rem;
+  color: #ed0f0f79;
+  line-height: 1.4;
+  letter-spacing: 0.39em;
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0.5em 0;
+  opacity: 0;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  animation: textAppearance 2s linear 13s forwards;
+}
+
+@keyframes textAppearance {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ruled-text-wrapper {
+  position: relative;
+  display: inline-block;
+  padding: 0.5em 0;
+}
+
+.ruled-text-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* Top line: solid */
+    linear-gradient(to bottom, transparent 12%, rgb(242, 238, 238) 15%, transparent 16%),
+    
+    /* Middle line: DASHED */
+    repeating-linear-gradient(
+      to right,
+      transparent,
+      transparent 10px,         /* gap */
+      rgb(255, 255, 255) 10px,  /* dash start */
+      rgb(255, 255, 255) 20px   /* dash end (10px long) */
+    ),
+    
+    /* Bottom line: solid */
+    linear-gradient(to bottom, transparent 82%, rgb(255, 255, 255) 85%, transparent 86%);
+  
+  /* Position the dashed line at 50% vertically */
+  background-position:
+    0 0,           /* top line */
+    0 50%,         /* middle dashed line — centered vertically */
+    0 0;           /* bottom line */
+  
+  background-size:
+    100% 100%,     /* top line covers full height */
+    100% 1px,      /* middle line: full width, 1px tall */
+    100% 100%;     /* bottom line covers full height */
+
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.parking-header-subtitle {
+  color: #decf2a;
+  text-align: center;
+  font-size: 1.125rem;
+  margin-left: 4rem;
+}
+
+/* Animated logo container */
+.header-animated-logo {
+  position: absolute;
+  left: 40px; /* Adjust horizontal position */
+  top: 50%;
+  transform: translateY(-88%);
+  z-index: 5; /* Above content */
+  pointer-events: none; /* Optional: don't block clicks */
+}
+
+.rotating-logo {
+  height: 49px;
+  width: auto;
+  animation: entrance 1s ease-in-out 0s forwards,rotateAtBegin 6s cubic-bezier(0.73, -0, 0.27, 1.55) 1s forwards,flyInFromLeft 7s ease-in-out 7s forwards,rotateAtEnd 3s ease-in-out 14s forwards,movebackAtEnd 2s ease-in-out 17s forwards;
+  animation-iteration-count: 1;
+}
+
+@keyframes entrance {
+  from {
+    transform: translateX(-150px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes rotateAtBegin {
+  from {
+    transform: translateY(0px) rotate(0deg);
+    transform-origin: right center;
+  }
+  to {
+    transform: translateX(69px) rotate(-360deg);
+    transform-origin: right center;
+  }
+}
+
+@keyframes flyInFromLeft {
+  0% {
+    transform: translateX(69px) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(72vw) rotate(0deg);
+  }
+}
+
+@keyframes rotateAtEnd {
+  0% {
+    transform: translateX(72vw) rotate(0deg);
+    transform-origin: center;
+  }
+  100% {
+    transform: translateX(77vw) translateY(10px) rotate(90deg);
+    transform-origin: left center;
+  }
+}
+
+@keyframes movebackAtEnd {
+  0% {
+    transform: translateX(77vw) translateY(10px) rotate(90deg);
+  }
+  100% {
+    transform: translateX(77vw) translateY(-50px) rotate(90deg);
+  }
+}
+
+.final-entry-logo {
+  height: 96px;
+  width: auto;
+  animation: finalEntrance 4s ease-in-out 15s forwards;
+  opacity: 0;
+  animation-iteration-count: 1;
+}
+
+@keyframes finalEntrance {
+  from {
+    transform: translateX(69px) translateY(-150px) rotate(90deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(69px) translateY(28px) rotate(90deg);
+    opacity: 1;
+  }
+}
